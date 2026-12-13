@@ -463,6 +463,24 @@ export interface Translation {
     importPreview: string;
     importDone: string;
     importErrors: string;
+    usTitle: string;
+    usLead: string;
+    usEnabled: string;
+    usMarkup: string;
+    usMarkupHint: string;
+    usSave: string;
+    usSaved: string;
+    usRunNow: string;
+    usRunning: string;
+    usLastRun: string;
+    usNever: string;
+    usResult: string;
+    usChanges: string;
+    usHeldTitle: string;
+    usApplyHeld: string;
+    usNotFound: string;
+    usManualNote: string;
+    usError: string;
     slugHint: string;
     brandHint: string;
     priceHiddenHint: string;
@@ -1139,6 +1157,24 @@ export const translations: Record<Locale, Translation> = {
       importPreview: "Будет создано: {created}, обновлено: {updated}, удалено: {deleted}.",
       importDone: "Готово. Создано: {created}, обновлено: {updated}, удалено: {deleted}.",
       importErrors: "Файл не загружен — исправьте ошибки:",
+      usTitle: "Автообновление цен UNIX Fit",
+      usLead: "Каждое утро сайт сверяет цены и наличие товаров UNIX Fit с unixfit.ru и обновляет их. Если цена изменилась больше чем на 30%, она не меняется сама, а ждёт вашей проверки здесь. Сводка изменений приходит в Telegram и на почту.",
+      usEnabled: "Обновлять автоматически",
+      usMarkup: "Наценка к цене unixfit.ru, %",
+      usMarkupHint: "0 — цены как на unixfit.ru. Например, 5 — на 5% дороже, −3 — на 3% дешевле. Цены округляются до рубля.",
+      usSave: "Сохранить",
+      usSaved: "Сохранено",
+      usRunNow: "Обновить сейчас",
+      usRunning: "Идёт сверка с unixfit.ru, это займёт несколько минут…",
+      usLastRun: "Последняя сверка: {date}",
+      usNever: "Сверок ещё не было.",
+      usResult: "Прочитано {read} из {checked} товаров, изменено {updated}.",
+      usChanges: "Изменения",
+      usHeldTitle: "Ждут проверки — цена изменилась больше чем на 30%:",
+      usApplyHeld: "Применить эти цены",
+      usNotFound: "Больше нет на unixfit.ru (на сайте не менялись):",
+      usManualNote: "Цены товаров UNIX Fit, исправленные вручную, при следующей сверке заменятся ценой с unixfit.ru (с вашей наценкой). Б/у товары и товары с ценой по запросу не трогаются.",
+      usError: "Ошибка: {error}",
       slugHint: "Заполняется сам из названия. Это адрес страницы товара на сайте.",
       brandHint: "Выберите из списка: страна, наличие и «цена по запросу» подставятся сами.",
       priceHiddenHint: "Цена скрыта на сайте — покупатель увидит кнопку «Запросить цену». Можно указать закупочную для себя или оставить 0.",
@@ -1799,6 +1835,24 @@ export const translations: Record<Locale, Translation> = {
       importPreview: "To create: {created}, update: {updated}, delete: {deleted}.",
       importDone: "Done. Created: {created}, updated: {updated}, deleted: {deleted}.",
       importErrors: "Nothing imported — fix these errors:",
+      usTitle: "UNIX Fit price auto-update",
+      usLead: "Every morning the site checks UNIX Fit prices and availability against unixfit.ru and updates them. A price that moved by more than 30% is not changed automatically — it waits for your review here. A summary of changes is sent to Telegram and email.",
+      usEnabled: "Update automatically",
+      usMarkup: "Markup on the unixfit.ru price, %",
+      usMarkupHint: "0 — same prices as unixfit.ru. E.g. 5 — 5% higher, −3 — 3% lower. Prices are rounded to the rouble.",
+      usSave: "Save",
+      usSaved: "Saved",
+      usRunNow: "Update now",
+      usRunning: "Checking unixfit.ru, this takes a few minutes…",
+      usLastRun: "Last check: {date}",
+      usNever: "No checks yet.",
+      usResult: "Read {read} of {checked} products, changed {updated}.",
+      usChanges: "Changes",
+      usHeldTitle: "Waiting for review — price moved by more than 30%:",
+      usApplyHeld: "Apply these prices",
+      usNotFound: "No longer on unixfit.ru (left unchanged here):",
+      usManualNote: "UNIX Fit prices edited by hand are replaced by the unixfit.ru price (with your markup) at the next check. Used items and price-on-request items are not touched.",
+      usError: "Error: {error}",
       slugHint: "Filled in from the name. It is the product page address.",
       brandHint: "Pick from the list: country, availability and price on request are filled in for you.",
       priceHiddenHint: "The price is hidden on the site — shoppers see “Request a price”. Enter it for your reference or leave 0.",

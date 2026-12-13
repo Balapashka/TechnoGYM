@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { CatalogImport } from "@/components/admin/CatalogImport";
+import { UnixPriceSync } from "@/components/admin/UnixPriceSync";
 
 export const dynamic = "force-dynamic";
 
@@ -8,5 +9,10 @@ export default async function AdminImportPage() {
     orderBy: { name: "asc" },
     select: { slug: true, name: true },
   });
-  return <CatalogImport categories={categories} />;
+  return (
+    <div className="space-y-12">
+      <UnixPriceSync />
+      <CatalogImport categories={categories} />
+    </div>
+  );
 }

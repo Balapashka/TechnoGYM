@@ -194,6 +194,15 @@ key-usage scan). There are no component or route-handler tests and no test DB, s
 rules in pure functions in `lib/`/`store/` where they can be tested, rather than inside route
 handlers or components.
 
+**UNIX Fit price sync.** Every morning (04:00–12:00 MSK, or after a 30 h gap) `src/instrumentation.ts`
+starts `src/lib/unix-sync.ts`, which reads unixfit.ru (category cards + product pages found via their
+sitemap) and updates `priceCents`/`inStock` of products with brand `UNIX Fit`, condition new, not price on
+request. Matching is by slug = slugified last segment of the unixfit.ru URL (as `tools/catalog` built it).
+Pure rules in `src/lib/unix-prices.ts` (tested): owner markup %, a jump over 30% is held for review, a gone
+page only reported, fewer than 50% read = abort with a warning. Settings/result in Setting rows
+`unixSync.*`; admin block on `/admin/import` (`/api/admin/unix-sync`); summary via `notifyManager`.
+`UNIX_SYNC_DISABLED=true` turns the scheduler off.
+
 **Catalog import/export.** `/admin/import` round-trips the catalog through CSV (`src/lib/csv.ts`:
 `;`/`,` auto-detect, UTF-8 BOM or Windows-1251 for Excel RU). Import is all-or-nothing, matches by
 `slug`, keeps photos/features when those cells are empty, and can delete products missing from the

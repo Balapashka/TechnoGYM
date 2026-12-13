@@ -66,7 +66,7 @@ export async function managerEmail(): Promise<string | null> {
 }
 
 /** Email gets the full text; Telegram the short one unless contacts are allowed. */
-async function notifyManager(subject: string, full: string, short = full): Promise<void> {
+export async function notifyManager(subject: string, full: string, short = full): Promise<void> {
   const to = await managerEmail();
   await Promise.all([
     sendTelegram(full, short),
