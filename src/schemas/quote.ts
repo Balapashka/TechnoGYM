@@ -67,6 +67,8 @@ export const quoteRequestSchema = z.object({
    * every input get a fake success and nothing is stored.
    */
   website: z.string().max(200).optional(),
+  /** How long the form was open before sending, ms (spam check, src/lib/lead-spam.ts). */
+  elapsedMs: z.number().int().min(0).max(86_400_000).optional(),
 });
 
 export type QuoteRequestInput = z.input<typeof quoteRequestSchema>;

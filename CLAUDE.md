@@ -120,7 +120,7 @@ handler re-checks the role (`forbidUnlessAdmin()` in `src/lib/auth.ts`, or the o
 `getCurrentUser()?.role !== "ADMIN"`) and returns 403. A new admin API route without that check is
 unprotected. Public POST endpoints (login, register, reset, checkout, leads, subscribe) are
 rate-limited per IP by `limitRequest()` (`src/lib/rate-limit.ts`, in-memory — single instance);
-public forms also carry a `Honeypot` field and a 152-ФЗ `Consent` checkbox (schemas require it).
+public forms also carry a `Honeypot` field and a 152-ФЗ `Consent` checkbox (schemas require it). Lead forms also send `elapsedMs` (time the form was open); `leadSpamReason()` in `src/lib/lead-spam.ts` flags too-fast/direct posts and the "write to WhatsApp/MAX <same number>" bot pattern — such leads are stored as CLOSED with a «⚠️ Похоже на спам» note and do not notify the manager.
 
 **Environment switches vs. store settings.** Infrastructure is env-driven (all in `.env.example`,
 table in `README.md`): `SITE_URL`, `ADMIN_*`, `TELEGRAM_*` (incl. `TELEGRAM_API_BASE` relay), `SMTP_*`, `YOOKASSA_*`,

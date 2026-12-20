@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { elapsedSince, now } from "@/lib/lead-spam";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { motion, AnimatePresence } from "motion/react";
 import { z } from "zod";
@@ -38,6 +39,8 @@ export function LeadForm({
   const t = useTranslation();
   const [sentName, setSentName] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
+  // When the form appeared — bots send it within a second (src/lib/lead-spam.ts).
+  const [openedAt] = useState(now);
 
   const {
     register,
@@ -56,6 +59,7 @@ export function LeadForm({
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
+          elapsedMs: elapsedSince(openedAt),
         ...lead,
         productName: company ? `${subject}: ${company}` : subject,
       }),

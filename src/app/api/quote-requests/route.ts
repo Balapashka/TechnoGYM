@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { quoteRequestSchema } from "@/schemas/quote";
 import { limitRequest } from "@/lib/rate-limit";
 import { notifyNewLead } from "@/lib/notify";
+import { leadSpamReason, spamComment } from "@/lib/lead-spam";
 
 /**
  * POST /api/quote-requests — stores a lead: a "price on request" enquiry from
@@ -22,11 +23,15 @@ export async function POST(request: Request) {
     );
   }
 
-  const { productId, productName, name, phone, email, comment, source, website } =
+  const { productId, productName, name, phone, email, comment, source, website, elapsedMs } =
     parsed.data;
 
   // Honeypot filled in → a bot. Answer like a success so it does not retry.
   if (website) return NextResponse.json({ ok: true });
+
+  // Looks like a bot: keep it (closed, marked) so a real lead is never lost,
+  // but do not alert the manager.
+  const spam = leadSpamReason({ elapsedMs, phone, comment });
 
   // Link the lead to the product only when that row still exists — the catalog
   // may have changed since the page was rendered, and the optional foreign key
@@ -47,10 +52,12 @@ export async function POST(request: Request) {
       name,
       phone,
       email: email ?? null,
-      comment: comment ?? null,
-      status: "NEW",
+      comment: spam ? spamComment(spam, comment) : (comment ?? null),
+      status: spam ? "CLOSED" : "NEW",
     },
   });
+
+  if (spam) return NextResponse.json({ ok: true });
 
   after(() =>
     notifyNewLead({

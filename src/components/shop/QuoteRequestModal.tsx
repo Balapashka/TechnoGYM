@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
+import { elapsedSince, now } from "@/lib/lead-spam";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { motion, AnimatePresence } from "motion/react";
 import {
@@ -105,6 +106,8 @@ function QuoteForm({
   const [serverError, setServerError] = useState<string | null>(null);
 
   const nameRef = useRef<HTMLInputElement | null>(null);
+  // When the form appeared — bots send it within a second (src/lib/lead-spam.ts).
+  const [openedAt] = useState(now);
   const doneRef = useRef<HTMLButtonElement | null>(null);
 
   const {
@@ -147,6 +150,7 @@ function QuoteForm({
         headers: { "Content-Type": "application/json" },
         // The schema already normalized the phone and dropped empty optionals.
         body: JSON.stringify({
+          elapsedMs: elapsedSince(openedAt),
           ...data,
           productId: product.id,
           productName: product.name,
