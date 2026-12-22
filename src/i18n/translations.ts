@@ -59,6 +59,7 @@ export interface Translation {
     collections: string;
     wellness: string;
     design: string;
+    blog: string;
     cardio: string;
     strength: string;
     strengthStations: string;
@@ -770,6 +771,7 @@ export const translations: Record<Locale, Translation> = {
       collections: "Коллекции",
       wellness: "Здоровье",
       design: "Дизайн",
+      blog: "Статьи",
       strengthStations: "Силовые станции",
       treadmills: "Беговые дорожки",
       bikes: "Велотренажёры",
@@ -1449,6 +1451,7 @@ export const translations: Record<Locale, Translation> = {
       collections: "Collections",
       wellness: "Wellness",
       design: "Design",
+      blog: "Articles",
       strengthStations: "Strength stations",
       treadmills: "Treadmills",
       bikes: "Bikes",

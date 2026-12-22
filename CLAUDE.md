@@ -203,6 +203,12 @@ page only reported, fewer than 50% read = abort with a warning. Settings/result 
 `unixSync.*`; admin block on `/admin/import` (`/api/admin/unix-sync`); summary via `notifyManager`.
 `UNIX_SYNC_DISABLED=true` turns the scheduler off.
 
+**Blog.** Articles are typed data in `src/content/articles/*.ts` (registered in its `index.ts`), rendered at
+`/blog` and `/blog/[slug]` (`src/app/(content)/blog`, force-dynamic so `products` blocks show live price/stock).
+Blocks: p / h2 / ul / note / products(slugs); paragraphs allow internal links `[text](/path)` (`parseInline`,
+`src/lib/articles.ts`). `src/lib/articles.test.ts` validates every article (slug, date, description length).
+Work done for the client is logged in `docs/seo/журнал-работ.md` — the monthly report is built from it.
+
 **Catalog import/export.** `/admin/import` round-trips the catalog through CSV (`src/lib/csv.ts`:
 `;`/`,` auto-detect, UTF-8 BOM or Windows-1251 for Excel RU). Import is all-or-nothing, matches by
 `slug`, keeps photos/features when those cells are empty, and can delete products missing from the

@@ -34,6 +34,7 @@ export const footerColumns: MegaColumn[] = [
     links: [
       { key: "nav.about", label: "About us", href: "/about" },
       { key: "nav.forBusiness", label: "For business", href: "/business" },
+      { key: "nav.blog", label: "Articles", href: "/blog" },
       { key: "nav.wellness", label: "Wellness", href: "/wellness" },
       { key: "nav.design", label: "Design", href: "/design" },
     ],
