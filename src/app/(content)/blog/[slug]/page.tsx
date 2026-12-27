@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ARTICLES, getArticle } from "@/content/articles";
-import { formatArticleDate, parseInline, readingMinutes, type ArticleBlock } from "@/lib/articles";
+import { formatArticleDate, readingMinutes, type ArticleBlock } from "@/lib/articles";
+import { InlineText } from "@/components/content/InlineText";
 import { getProductBySlug, type ProductDTO } from "@/lib/catalog";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { SITE_URL } from "@/lib/site";
@@ -34,22 +35,6 @@ export async function generateMetadata({
   };
 }
 
-function Inline({ text }: { text: string }) {
-  return (
-    <>
-      {parseInline(text).map((s, i) =>
-        s.href ? (
-          <Link key={i} href={s.href} className="font-semibold underline">
-            {s.text}
-          </Link>
-        ) : (
-          <span key={i}>{s.text}</span>
-        ),
-      )}
-    </>
-  );
-}
-
 function Block({ block, products }: { block: ArticleBlock; products: Map<string, ProductDTO> }) {
   switch (block.t) {
     case "h2":
@@ -57,7 +42,7 @@ function Block({ block, products }: { block: ArticleBlock; products: Map<string,
     case "p":
       return (
         <p className="mt-4 leading-relaxed">
-          <Inline text={block.text} />
+          <InlineText text={block.text} />
         </p>
       );
     case "ul":
@@ -65,7 +50,7 @@ function Block({ block, products }: { block: ArticleBlock; products: Map<string,
         <ul className="mt-4 list-disc space-y-2 pl-6 leading-relaxed">
           {block.items.map((item, i) => (
             <li key={i}>
-              <Inline text={item} />
+              <InlineText text={item} />
             </li>
           ))}
         </ul>
@@ -73,7 +58,7 @@ function Block({ block, products }: { block: ArticleBlock; products: Map<string,
     case "note":
       return (
         <p className="mt-6 rounded-2xl bg-mist p-5 leading-relaxed">
-          <Inline text={block.text} />
+          <InlineText text={block.text} />
         </p>
       );
     case "products": {
