@@ -33,6 +33,20 @@ describe("leadSpamReason", () => {
     ).toContain("шаблон");
   });
 
+  it("flags outside links and foreign-language pitches", () => {
+    const domain =
+      "Hi sportliner.store Team, The domain sportliners.com is currently available and could be a strong match for sportliner.store. You can view more information here: domainlions.net/domains/sportliners.com/acaq";
+    expect(leadSpamReason({ ...human, comment: domain })).toContain("ссылка");
+    expect(leadSpamReason({ ...human, comment: "Смотрите https://example.com/offer" })).toContain("ссылка");
+    expect(leadSpamReason({ ...human, comment: "We can boost your SEO rankings fast, reply for a free audit today" })).toContain("иностранном");
+  });
+
+  it("keeps real buyers who mention our site or models", () => {
+    expect(leadSpamReason({ ...human, comment: "Интересует https://sportliner.store/product/begovaya-dorozhka-unix-fit-r-240h" })).toBeNull();
+    expect(leadSpamReason({ ...human, comment: "Нужна UNIX Fit MX-850 version 2.0 Space Grey, есть в наличии?" })).toBeNull();
+    expect(leadSpamReason({ ...human, comment: "Technogym Run Personal" })).toBeNull();
+  });
+
   it("builds the admin note", () => {
     expect(spamComment("x", "текст")).toBe("⚠️ Похоже на спам (x).\nтекст");
     expect(spamComment("x")).toBe("⚠️ Похоже на спам (x).");
