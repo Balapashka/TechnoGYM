@@ -10,6 +10,7 @@ import { DEFAULT_LOCALE, categoryName } from "@/i18n/translations";
 import Link from "next/link";
 import { CATEGORY_TEXT, categoryMeta, categoryStats } from "@/lib/category-seo";
 import { InlineText } from "@/components/content/InlineText";
+import { forList } from "@/lib/list-product";
 import { SITE_URL } from "@/lib/site";
 
 export async function generateMetadata({
@@ -118,7 +119,7 @@ function CategoryLayout({
       {/* The shell is a client component: it reads the filter state from the
           URL and keeps the header, chips and grid in sync reactively. */}
       <Suspense>
-        <CatalogShell slug={slug} fallbackTitle={title} products={view} />
+        <CatalogShell slug={slug} fallbackTitle={title} products={forList(view)} />
       </Suspense>
       {children}
     </main>

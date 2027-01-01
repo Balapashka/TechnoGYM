@@ -12,6 +12,7 @@ import { BRAND_NAME } from "@/lib/brand";
 import { BreadcrumbHome, ProductSpecs, SectionTitle } from "./ProductDetailText";
 import { splitFeatures } from "@/lib/features";
 import { Description } from "./Description";
+import { productTitle, russianTerm } from "@/lib/model-terms";
 import { UsedBadge } from "@/components/shop/UsedBadge";
 
 /** Absolute URL for an image path ("/uploads/…" → "https://site/uploads/…"). */
@@ -34,9 +35,7 @@ export async function generateMetadata({
   const description = shortDescription(product.description);
   const image = product.images[0];
   return {
-    title: `${product.name}${product.condition === "used" ? " (б/у)" : ""} — ${
-      product.priceOnRequest ? "купить под заказ" : "купить в Москве"
-    } | SPORT LINER`,
+    title: `${productTitle(product)} | SPORT LINER`,
     description,
     alternates: { canonical: `/product/${product.slug}` },
     openGraph: {
@@ -94,6 +93,7 @@ export default async function ProductPage({
   const product = await getProductBySlug(slug);
   if (!product) notFound();
   const { specs, notes } = splitFeatures(product.features);
+  const term = product.brand === "Technogym" ? russianTerm(product.name) : null;
 
   return (
     <main className="container-page flex-1 py-8">
@@ -135,6 +135,7 @@ export default async function ProductPage({
             <h1 className="mt-1 text-3xl font-semibold uppercase leading-tight md:text-4xl">
               {product.name}
             </h1>
+            {term && <p className="mt-2 text-ink-soft first-letter:uppercase">{term}</p>}
             <ProductOrigin
               brand={product.brand}
               originCountry={product.originCountry}

@@ -203,6 +203,10 @@ page only reported, fewer than 50% read = abort with a warning. Settings/result 
 `unixSync.*`; admin block on `/admin/import` (`/api/admin/unix-sync`); summary via `notifyManager`.
 `UNIX_SYNC_DISABLED=true` turns the scheduler off.
 
+**List pages stay light.** Pages that render many product cards pass products through `forList()`
+(`src/lib/list-product.ts`, teaser instead of the full description) — after any full-text search. Technogym
+product titles get the Russian exercise name from `src/lib/model-terms.ts`.
+
 **Blog.** Articles are typed data in `src/content/articles/*.ts` (registered in its `index.ts`), rendered at
 `/blog` and `/blog/[slug]` (`src/app/(content)/blog`, force-dynamic so `products` blocks show live price/stock).
 Blocks: p / h2 / ul / note / products(slugs); paragraphs allow internal links `[text](/path)` (`parseInline`,

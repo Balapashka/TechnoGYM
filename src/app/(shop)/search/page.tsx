@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getAllProducts } from "@/lib/catalog";
+import { forList } from "@/lib/list-product";
 import { searchProducts } from "@/lib/search";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { SearchHeader } from "@/components/shop/SearchHeader";
@@ -17,7 +18,7 @@ export default async function SearchPage({
 }) {
   const raw = (await searchParams).q;
   const q = (Array.isArray(raw) ? raw[0] : raw ?? "").slice(0, 100).trim();
-  const results = q ? searchProducts(await getAllProducts(), q) : [];
+  const results = q ? forList(searchProducts(await getAllProducts(), q)) : [];
 
   return (
     <main className="container-page flex-1 py-10">

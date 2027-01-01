@@ -5,6 +5,8 @@ import { getAllProducts } from "@/lib/catalog";
 import { brandSlug } from "@/lib/catalog-url";
 import { BRAND_PAGES, getBrandPage } from "@/lib/brand-pages";
 import { ProductCard } from "@/components/shop/ProductCard";
+import { forList } from "@/lib/list-product";
+import { InlineText } from "@/components/content/InlineText";
 import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -36,7 +38,7 @@ export default async function BrandPageRoute({
 }) {
   const page = getBrandPage((await params).slug);
   if (!page) notFound();
-  const products = (await getAllProducts()).filter((p) => brandSlug(p.brand) === page.slug);
+  const products = forList((await getAllProducts()).filter((p) => brandSlug(p.brand) === page.slug));
 
   const faqLd = {
     "@context": "https://schema.org",
@@ -95,7 +97,9 @@ export default async function BrandPageRoute({
           <h2 className="mb-5 text-2xl font-semibold uppercase">О бренде {page.brand}</h2>
           <div className="space-y-4 text-ink-soft">
             {page.paragraphs.map((p) => (
-              <p key={p}>{p}</p>
+              <p key={p}>
+                <InlineText text={p} />
+              </p>
             ))}
           </div>
         </div>

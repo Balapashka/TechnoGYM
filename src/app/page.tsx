@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
 import { ProductCarousel } from "@/components/home/ProductCarousel";
 import { CategoryGrid } from "@/components/home/CategoryGrid";
@@ -8,6 +9,9 @@ import { getCategories, getHomeShowcase } from "@/lib/catalog";
 
 // Storefront data comes from the DB at request time (not prerendered at build).
 export const dynamic = "force-dynamic";
+
+// Title and description come from the root layout.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 /**
  * Homepage, structured like a premium manufacturer site: hero → brands →

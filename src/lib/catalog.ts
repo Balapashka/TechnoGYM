@@ -2,6 +2,7 @@ import { cache } from "react";
 import { prisma } from "@/lib/prisma";
 import { unpackList } from "@/lib/json";
 import { originRank } from "@/lib/countries";
+import { forList } from "@/lib/list-product";
 import type { ProductCondition } from "@/lib/condition";
 
 /** Product shape used across the UI, with JSON columns already parsed. */
@@ -299,8 +300,8 @@ export async function getHomeShowcase() {
     brands.set(p.brand, b);
   }
   return {
-    flagships: flagships.length ? flagships : all.slice(0, 8),
-    inStock,
+    flagships: forList(flagships.length ? flagships : all.slice(0, 8)),
+    inStock: forList(inStock),
     brands: [...brands.values()].sort((a, b) => b.count - a.count),
   };
 }

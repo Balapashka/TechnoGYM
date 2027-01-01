@@ -26,6 +26,7 @@ export const BRAND_PAGES: BrandPage[] = [
     paragraphs: [
       "Technogym — итальянский производитель тренажёров премиум-класса. Их выбирают ведущие фитнес-клубы, отели и спортивные команды по всему миру за надёжность, продуманную биомеханику и узнаваемый дизайн.",
       "Мы поставляем оборудование Technogym под заказ: беговые дорожки Run, Skillrun и Artis, велотренажёры, эллиптические и гребные тренажёры, силовые линии Selection, Pure Strength и Biostrength. Стоимость рассчитываем индивидуально — она зависит от модели, комплектации и сроков поставки.",
+      "Чаще всего ищут блочные станции [Cable Station 4](/product/silovoy-trenazher-technogym-cable-station-4) и [Cable Station 8](/product/silovoy-trenazher-technogym-cable-station-8), тренажёры на сгибание ног [Selection 700 Leg Curl](/product/silovoy-trenazher-technogym-selection-700-leg-curl) и [Artis Leg Curl](/product/silovoy-trenazher-technogym-artis-leg-curl), наклонную скамью [Olympic Incline Bench](/product/skamya-technogym-olympic-incline-bench) и жим под углом [Pure Strength Incline Chest Press](/product/silovoy-trenazher-technogym-pure-strength-incline-chest-press).",
       "Оставьте заявку на нужную модель: менеджер уточнит комплектацию, рассчитает цену с доставкой и сборкой и пришлёт предложение. Для фитнес-клубов и компаний подготовим проект оснащения зала.",
     ],
     faq: [
